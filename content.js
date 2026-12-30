@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798656028766,
+  "updatedAt": 1798665385555,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -165,7 +165,7 @@ window.SITE_CONTENT = {
         {
           "type": "text",
           "heading": "SUMMER 25 RESEARCH INTERNSHIP",
-          "text": "I spent the summer working with programmable shape memory polymers. I worked on the fabrication process from developing fabrication methods, adjusting chemical formulation of materials for desired material characteristics, to fabrication samples for testing. The later half of the summer was spent conducting experiments of localized heating of SMP samples. I also spent time processing and investigating the experimental data.",
+          "text": "I spent the summer working with programmable shape memory polymers. I worked on the fabrication process from developing fabrication methods, adjusting chemical formulation of materials for desired material characteristics, to fabricating samples for testing. The later half of the summer was spent conducting experiments of localized heating of SMP samples. I also spent time processing and investigating the experimental data.",
           "row": 2,
           "col": 0,
           "w": 60,
