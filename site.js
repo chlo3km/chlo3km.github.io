@@ -402,7 +402,7 @@
     wantsEdit = wantsEdit || sessionStorage.getItem('portfolio-edit') === '1';
   } catch (e) { /* storage blocked */ }
   if (wantsEdit) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/editor.css?v=20261230d' }));
-    document.body.append(el('script', { src: 'js/editor.js?v=20261230d' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'editor.css?v=20261230e' }));
+    document.body.append(el('script', { src: 'editor.js?v=20261230e' }));
   } else render();
 })();

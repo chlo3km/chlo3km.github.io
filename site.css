@@ -1,7 +1,7 @@
-@font-face{font-family:Heros;src:url(../fonts/heros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Heros;src:url(../fonts/heros-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Heros;src:url(../fonts/heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Heros;src:url(../fonts/heros-bolditalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Heros;src:url(fonts/heros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Heros;src:url(fonts/heros-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Heros;src:url(fonts/heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Heros;src:url(fonts/heros-bolditalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
 /* Registered so the whole page can fade between paper and black */
 @property --bg{syntax:"<color>";inherits:true;initial-value:#f5f5f3}
