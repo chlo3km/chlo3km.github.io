@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798651046603,
+  "updatedAt": 1798651681332,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -175,12 +175,57 @@ window.SITE_CONTENT = {
         },
         {
           "type": "photo",
-          "caption": "PROCESS PHOTO - TURNING MIRROR LEGS",
-          "half": false,
+          "caption": "TURNING MIRROR LEGS - PROCESS PHOTO",
+          "half": true,
           "src": "images/img-9034-s9gy8o7oo4.webp",
           "alt": "",
           "w": 2200,
           "h": 1650
+        },
+        {
+          "type": "photo",
+          "caption": "CASTING MIRROR FRAME - PROCESS PHOTO",
+          "half": true,
+          "src": "images/img-5880-nwuywaluid.webp",
+          "alt": "",
+          "w": 1179,
+          "h": 994
+        },
+        {
+          "type": "photo",
+          "caption": "MILLING PROCESS - PHOTO",
+          "half": true,
+          "src": "images/img-8530-h5bknajih0.webp",
+          "alt": "",
+          "w": 1650,
+          "h": 2200
+        },
+        {
+          "type": "photo",
+          "caption": "FINISHING PROCESS - PHOTO",
+          "half": true,
+          "src": "images/img-9520-nfn0ffjr6r.webp",
+          "alt": "",
+          "w": 1650,
+          "h": 2200
+        },
+        {
+          "type": "photo",
+          "caption": "FIRST MIRROR SELFIE!!!",
+          "half": true,
+          "src": "images/img-3163-jb1cvdohka.webp",
+          "alt": "",
+          "w": 1467,
+          "h": 2200
+        },
+        {
+          "type": "photo",
+          "caption": "FINAL PRODUCT",
+          "half": true,
+          "src": "images/img-9566-ie45ozom46.webp",
+          "alt": "",
+          "w": 1650,
+          "h": 2200
         }
       ],
       "link": "",
