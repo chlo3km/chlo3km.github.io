@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798654690389,
+  "updatedAt": 1798655368849,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -492,7 +492,14 @@ window.SITE_CONTENT = {
       "caption": "",
       "label": "",
       "description": "",
-      "images": [],
+      "images": [
+        {
+          "src": "images/screenshot-2026-12-30-102431-6ydrt5srei.webp",
+          "alt": "",
+          "w": 949,
+          "h": 474
+        }
+      ],
       "blocks": [
         {
           "type": "cover",
@@ -511,6 +518,18 @@ window.SITE_CONTENT = {
           "w": 60,
           "align": "left",
           "va": "top"
+        },
+        {
+          "type": "pdf",
+          "caption": "",
+          "src": "files/laser-writing-for-stiffness-distribution-se2lngxla2.pdf",
+          "name": "Laser Writing for Stiffness Distributions",
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top",
+          "fit": false
         }
       ],
       "link": "",
