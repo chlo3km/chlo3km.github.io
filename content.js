@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798647986681,
+  "updatedAt": 1798651046603,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -137,14 +137,68 @@ window.SITE_CONTENT = {
       "id": "vintage-mirror-manufacturing",
       "title": "vintage mirror - manufacturing",
       "caption": "",
+      "label": "CAD rendering of mirror design",
+      "description": "DFM - MANUFACTURING METHODS AND PROCESSES",
+      "images": [
+        {
+          "src": "images/screenshot-2026-12-30-090733-xskgwj1w43.webp",
+          "alt": "",
+          "w": 928,
+          "h": 924
+        }
+      ],
+      "blocks": [
+        {
+          "type": "pdf",
+          "caption": "",
+          "half": false,
+          "src": "files/reflections-qh1vxubq9j.pdf",
+          "name": "Reflections"
+        },
+        {
+          "type": "photo",
+          "caption": "CASTING & MILLING PROCEDURES",
+          "half": true,
+          "src": "images/screenshot-2026-12-30-090926-d633yy47d3.webp",
+          "alt": "",
+          "w": 973,
+          "h": 1060
+        },
+        {
+          "type": "photo",
+          "caption": "DETAILED MILLING & WOOD TURNING PROCEDURES",
+          "half": true,
+          "src": "images/screenshot-2026-12-30-091109-cvgc916czi.webp",
+          "alt": "",
+          "w": 874,
+          "h": 1093
+        },
+        {
+          "type": "photo",
+          "caption": "PROCESS PHOTO - TURNING MIRROR LEGS",
+          "half": false,
+          "src": "images/img-9034-s9gy8o7oo4.webp",
+          "alt": "",
+          "w": 2200,
+          "h": 1650
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": true
+    },
+    {
+      "id": "magic-8-ball-task-generator",
+      "title": "magic 8 ball task generator",
+      "caption": "",
       "label": "",
       "description": "",
       "images": [
         {
-          "src": "images/untitled-1000-x-1000-px-2-e6x7axewlb.webp",
+          "src": "images/screenshot-2026-12-30-082825-fc9rjcndiy.webp",
           "alt": "",
-          "w": 1000,
-          "h": 1000
+          "w": 624,
+          "h": 1062
         }
       ],
       "blocks": [],
