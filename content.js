@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798653268012,
+  "updatedAt": 1798654293030,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -178,9 +178,9 @@ window.SITE_CONTENT = {
     {
       "id": "fashionx-metal-dress",
       "title": "FashionX Metal dress",
-      "caption": "",
-      "label": "",
-      "description": "",
+      "caption": "RUNWAY THEME : EARTHLY DELIGHTS",
+      "label": "fashionx metal dress",
+      "description": "MATERIALS : ALUMINUM 5052 (for structure, minimal weight, and malleability) , RUST SPRAY PAINT (to create rust effect on aluminum that doesn't rust naturally), POP RIVETS (to attach the thin aluminum sheets together in a secure manner)",
       "images": [
         {
           "src": "images/screenshot-2026-12-30-082403-92uvzti0cx.webp",
@@ -192,7 +192,7 @@ window.SITE_CONTENT = {
       "blocks": [
         {
           "type": "cover",
-          "caption": "",
+          "caption": "A RUSTING METAL DRESS TO REPRESENT DECAY",
           "fit": true,
           "row": 0,
           "col": 0,
@@ -204,9 +204,35 @@ window.SITE_CONTENT = {
           "type": "intro",
           "row": 1,
           "col": 0,
-          "w": 60,
+          "w": 100,
           "align": "left",
-          "va": "top"
+          "va": "top",
+          "size": "",
+          "fit": false
+        },
+        {
+          "type": "photo",
+          "caption": "CAD DRESS - TURNED INTO DXF FILES FOR ALUMINUM LASER CUTTING",
+          "src": "images/screenshot-2026-12-30-095806-io2uhiuwif.webp",
+          "alt": "",
+          "w": 41.18,
+          "h": 928,
+          "row": 2,
+          "col": 0,
+          "align": "left",
+          "va": "top",
+          "fit": false
+        },
+        {
+          "type": "embed",
+          "url": "https://drive.google.com/file/d/14ahYX1o2-8ztoMOLRVizNB1JrJA_tDXe/view?usp=sharing",
+          "caption": "",
+          "row": 2,
+          "col": 1,
+          "w": 58.82,
+          "align": "left",
+          "va": "top",
+          "fit": false
         }
       ],
       "link": "",
