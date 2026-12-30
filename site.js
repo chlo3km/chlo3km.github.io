@@ -56,10 +56,15 @@
     m = /canva\.com\/design\/([\w-]+)\/([\w-]+)\/(?:view|watch)/.exec(u);
     return m ? `https://www.canva.com/design/${m[1]}/${m[2]}/view?embed` : '';
   }
-  // A project can hold other projects. They point at it by id.
+  /* A project can hold its own projects page. The ones inside point at it by id.
+     projects.html is the main list, projects.html?in=ID is the list inside a project,
+     project.html?p=ID is one project's detail page. */
+  const param = k => new URLSearchParams(location.search).get(k);
   const inside = p => C.projects.map((x, i) => [x, i]).filter(([x]) => (x.parent || '') === (p ? p.id : ''));
-  const isFolder = p => inside(p).length > 0 || (editing && !!p.folder);
   const pageOf = p => 'project.html?p=' + encodeURIComponent(p.id);
+  const listOf = p => p ? 'projects.html?in=' + encodeURIComponent(p.id) : 'projects.html';
+  const linkOf = p => inside(p).length ? listOf(p) : pageOf(p);   // where visitors go
+  const folder = () => (page === 'projects' && C.projects.find(p => p.id === param('in'))) || null;
   /* A project page is rows, each row has columns, each column stacks blocks.
      It is saved as one flat list; every block remembers its row, column and width. */
   function toRows(blocks) {
@@ -83,7 +88,7 @@
   // Bring content saved by earlier versions up to date
   function normalize(c) {
     const ids = new Set(c.projects.map(p => p.id));
-    c.projects.forEach(p => { if (p.parent && (!ids.has(p.parent) || p.parent === p.id)) delete p.parent; });
+    c.projects.forEach(p => { if (p.parent && (!ids.has(p.parent) || p.parent === p.id)) delete p.parent; delete p.folder; });
     c.projects.forEach(p => {
       if (!p.blocks) {
         p.blocks = p.images.splice(1).map(im => ({ type: 'photo', caption: '', half: true, ...im }));
@@ -135,7 +140,7 @@
     ];
     return el('li', { class: 'tile reveal', 'data-project': i, style: `--d:${(n % 3) * .09}s` },
       editing ? el('div', { class: 'tile-body' }, inner)
-        : el('a', { href: pageOf(p), 'data-hover-spread': true }, inner));
+        : el('a', { href: linkOf(p), 'data-hover-spread': true }, inner));
   }
   function home() {
     const h = C.home;
@@ -174,11 +179,11 @@
     return el('article', { class: 'project', id: p.id, 'data-project': i },
       el('div', { class: 'shot reveal' },
         editing ? el('div', { class: 'big cover', 'data-cover': i }, pic(cover, true))
-          : el('a', { class: 'big cover', href: pageOf(p), 'aria-label': p.title, 'data-settle': true }, pic(cover, n < 3))),
+          : el('a', { class: 'big cover', href: linkOf(p), 'aria-label': p.title, 'data-settle': true }, pic(cover, n < 3))),
       el('div', { class: 'project-text' },
         el('div', { class: 'caption' },
           editing ? field('h2', '', path + 'title', p.title, 'Project title')
-            : el('h2', {}, el('a', { class: 'title-link', href: pageOf(p) }, p.title)),
+            : el('h2', {}, el('a', { class: 'title-link', href: linkOf(p) }, p.title)),
           field('p', '', path + 'caption', p.caption, 'Small caption'),
           inside(p).length ? el('p', { class: 'count' }, inside(p).length === 1 ? '1 project' : inside(p).length + ' projects') : null)));
   }
@@ -193,7 +198,7 @@
       : el('button', { class: 'media cover', type: 'button', 'aria-label': 'View full screen' + (im.alt ? ': ' + im.alt : ''), on: { click: () => zoom(im) } }, pic(im, k < 2));
     if (b.type === 'cover') {
       const im = p.images[0];
-      if ((!im && !editing) || isFolder(p)) return null;   // a folder's image is its cover on the Projects page
+      if (!im && !editing) return null;
       return wrap('figure', el('div', { class: 'with-side' }, shot(im || {}), field('span', 'side', own + 'label', p.label, 'Side label, like a year')), cap());
     }
     if (b.type === 'intro') {
@@ -225,30 +230,39 @@
     }).filter(Boolean);
   }
 
+  const missing = () => [el('div', { class: 'missing' }, el('h1', {}, "This project isn't here"),
+    el('p', {}, 'It may have been renamed or removed.'), el('a', { class: 'textlink', href: 'projects.html' }, 'See all projects'))];
   function detail() {                 // a project's own page
-    const id = new URLSearchParams(location.search).get('p');
+    const id = param('p');
     const i = C.projects.findIndex(p => p.id === id), p = C.projects[i];
-    if (!p) return [el('div', { class: 'missing' }, el('h1', {}, "This project isn't here"),
-      el('p', {}, 'It may have been renamed or removed.'), el('a', { class: 'textlink', href: 'projects.html' }, 'See all projects'))];
+    if (!p) return missing();
     const path = `projects.${i}.`;
-    const photos = p.blocks.map(b => b.type === 'cover' ? !isFolder(p) && p.images[0] : b.type === 'photo' ? b : null).filter(Boolean);
+    const photos = p.blocks.map(b => b.type === 'cover' ? p.images[0] : b.type === 'photo' ? b : null).filter(Boolean);
     const zoom = im => viewer(photos, photos.indexOf(im), p.title);
     const home = C.projects.find(x => x.id === p.parent), peers = inside(home).map(([x]) => x);
-    const next = peers.length > 1 && peers[(peers.indexOf(p) + 1) % peers.length], subs = inside(p);
+    const next = peers.length > 1 && peers[(peers.indexOf(p) + 1) % peers.length];
     const blocks = layout(p, i, zoom);
     return [el('article', { class: 'detail', 'data-detail': i },
       el('h1', { class: 'spread detail-title', 'data-spread': 'load', 'data-path': path + 'title', 'data-hint': 'Project title' }, p.title),
       field('p', 'detail-caption', path + 'caption', p.caption, 'Small caption'),
-      isFolder(p) ? el('div', { class: 'project-list inside' }, subs.map(([x, k], n) => project(x, k, n))) : null,
       blocks.length ? el('div', { class: 'blocks' }, blocks) : null),
       el('nav', { class: 'onward', 'aria-label': 'More projects' },
-        el('a', { class: 'textlink', href: home ? pageOf(home) : 'projects.html#' + p.id }, home ? 'Back to ' + (home.title || 'projects') : 'All projects'),
-        next ? el('a', { class: 'textlink', href: pageOf(next) }, 'Next: ' + (next.title || 'Untitled')) : null)];
+        el('a', { class: 'textlink', href: listOf(home) + '#' + p.id }, home ? 'Back to ' + (home.title || 'projects') : 'All projects'),
+        next ? el('a', { class: 'textlink', href: linkOf(next) }, 'Next: ' + (next.title || 'Untitled')) : null)];
   }
-  function projects() {
+  function projects() {                // the main list, or the list inside one project
+    const f = folder(), i = C.projects.indexOf(f), list = inside(f);
+    if (param('in') && !f) return missing();
+    const title = f ? f.title : C.site.navProjects;
+    const more = f && (f.description || f.blocks.some(b => b.type !== 'cover' && b.type !== 'intro'));
     return [
-      el('h1', { class: 'spread masthead page-top', 'data-spread': 'load', 'data-letters': true }, C.site.navProjects),
-      el('div', { class: 'project-list' }, inside(null).map(([p, i], n) => project(p, i, n)))
+      el('h1', { class: 'spread masthead page-top' + (title.length > 14 ? ' long' : ''), 'data-spread': 'load', 'data-letters': true,
+        'data-path': f ? `projects.${i}.title` : null, 'data-hint': f ? 'Title of this projects page' : null }, title),
+      f ? field('p', 'list-caption', `projects.${i}.caption`, f.caption, 'Small caption') : null,
+      el('div', { class: 'project-list' }, list.map(([p, k], n) => project(p, k, n))),
+      f ? el('nav', { class: 'onward wide', 'aria-label': 'More projects' },
+        el('a', { class: 'textlink', href: 'projects.html#' + f.id }, 'All projects'),
+        more ? el('a', { class: 'textlink', href: pageOf(f) }, 'More about ' + f.title) : null) : null
     ];
   }
 
@@ -376,8 +390,8 @@
     header();
     $('#main').replaceChildren(...{ home, about, projects, project: detail }[page]().filter(Boolean));
     footer();
-    const here = page === 'project' && C.projects.find(p => p.id === new URLSearchParams(location.search).get('p'));
-    const label = { about: C.site.navAbout, projects: C.site.navProjects, project: here ? here.title : C.site.navProjects }[page];
+    const here = page === 'project' && C.projects.find(p => p.id === param('p'));
+    const label = { about: C.site.navAbout, projects: folder() ? folder().title : C.site.navProjects, project: here ? here.title : C.site.navProjects }[page];
     document.title = label ? `${label} | ${C.site.name}` : C.site.name;
     $('meta[name=description]').content = C.site.description || '';
     animate();
@@ -389,7 +403,7 @@
   if (document.fonts) document.fonts.ready.then(remeasure);
 
   window.Site = {
-    el, safeUrl, embedUrl, pageOf, normalize, fits, inside, isFolder, toRows, fromRows, render, page,
+    el, safeUrl, embedUrl, pageOf, listOf, folder, normalize, fits, inside, toRows, fromRows, render, page,
     get content() { return C; }, set content(v) { C = v; },
     get editing() { return editing; }, set editing(v) { editing = v; },
     set resolve(f) { resolve = f; }
@@ -402,7 +416,7 @@
     wantsEdit = wantsEdit || sessionStorage.getItem('portfolio-edit') === '1';
   } catch (e) { /* storage blocked */ }
   if (wantsEdit) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'editor.css?v=20261230e' }));
-    document.body.append(el('script', { src: 'editor.js?v=20261230e' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'editor.css?v=20261230f' }));
+    document.body.append(el('script', { src: 'editor.js?v=20261230f' }));
   } else render();
 })();

@@ -236,9 +236,12 @@
     });
     $$('[data-project]').forEach(n => projectControls(n, +n.dataset.project));
     if ($('[data-detail]')) detailControls($('[data-detail]'), +$('[data-detail]').dataset.detail);
-    const add = (cls, parent) => el('button', { type: 'button', class: 'ed-add ' + cls, on: { click: () => addProject(parent) } }, parent ? 'Add project inside' : 'Add project');
+    const add = (cls, parent) => el('button', { type: 'button', class: 'ed-add ' + cls, on: { click: () => addProject(parent) } }, 'Add project');
     if ($('.tiles')) $('.tiles').append(el('li', {}, add('')));
-    if ($('.project-list')) $('.project-list').append(add('wide', S.page === 'project' ? C.projects[+$('[data-detail]').dataset.detail] : null));
+    if ($('.project-list')) $('.project-list').append(add('wide', S.folder()));
+    if (S.folder()) $('.project-list').before(el('p', { class: 'ed-hint ed-center' }, S.inside(S.folder()).length
+      ? 'This is the projects page inside this project. Each one here has its own detail page.'
+      : 'This is a new projects page inside this project. Add your first one below. Until you do, visitors still see the single project.'));
     if ($('.facts')) {
       $$('[data-fact]').forEach(n => n.append(el('div', { class: 'ed-btns' },
         btn('Remove', () => change(() => C.about.facts.splice(+n.dataset.fact, 1)), '', { 'aria-label': 'Remove this row' }))));
@@ -258,18 +261,18 @@
     const shown = $$('[data-project]').map(x => +x.dataset.project), at = shown.indexOf(i);
     const swap = d => change(() => { const j = shown[at + d]; [C.projects[i], C.projects[j]] = [C.projects[j], C.projects[i]]; });
     const subs = S.inside(p).length;
-    const open = el('a', { class: 'ed-b', href: S.pageOf(p) }, subs ? 'Open projects inside' : 'Add projects inside');
-    open.addEventListener('click', () => { if (!p.folder) { remember(); p.folder = true; touched(); } });
+    const open = el('a', { class: 'ed-b' + (subs ? ' main' : ''), href: S.listOf(p) }, subs ? 'Open projects page' : 'Add projects page');
     coverControls($('.window', n) || $('[data-cover]', n), p);
     ($('.project-text', n) || n).append(el('div', { class: 'ed-btns ed-row' },
-      el('a', { class: 'ed-b main', href: S.pageOf(p) }, 'Edit project page'),
-      p.parent ? null : open,
+      p.parent || !subs ? null : open,
+      el('a', { class: 'ed-b' + (subs ? '' : ' main'), href: S.pageOf(p) }, 'Edit project page'),
+      p.parent || subs ? null : open,
       btn('Move earlier', () => swap(-1), '', { disabled: at === 0 }),
       btn('Move later', () => swap(1), '', { disabled: at === shown.length - 1 }),
       btn('Details', () => details(i)),
       btn('Delete', () => {
         change(() => { C.projects.forEach(x => { if (x.parent === p.id) delete x.parent; }); C.projects.splice(i, 1); });
-        toast(`Deleted ${p.title || 'project'}.` + (subs ? ' What was inside is now on the Projects page.' : ''), 'Undo', undo);
+        toast(`Deleted ${p.title || 'project'}.` + (subs ? ' What was inside is now on the main Projects page.' : ''), 'Undo', undo);
       })));
   }
   /* ---------- arranging a project page ---------- */
@@ -281,13 +284,6 @@
 
   function detailControls(n, i) {
     const p = C.projects[i];
-    if (S.isFolder(p)) {
-      const none = !S.inside(p).length;
-      $('.inside', n).before(el('p', { class: 'ed-hint' }, none
-        ? 'Add projects here and this becomes a folder. Clicking it on the Projects page will open this list.'
-        : 'These projects show when someone opens this folder. To bring in one you already made, open its Details on the Projects page.'));
-      if (none) $('.inside', n).after(el('div', { class: 'ed-btns ed-row' }, btn('Keep it a single project', () => change(() => { delete p.folder; }))));
-    }
     const list = p.blocks, rows = S.toRows(list), area = $('.blocks', n);
     area.before(el('p', { class: 'ed-hint' }, 'Hover over anything for its tools. Drag pictures, or the Move button, to rearrange. Drag a corner square to resize.'));
     $$('[data-block]', area).forEach(node => {
@@ -500,7 +496,7 @@
     const p = C.projects[i];
     const on = check('Show this project on the home page', p.onHome !== false);
     const folders = C.projects.filter(x => x !== p && !x.parent), pickHome = el('select', {},
-      el('option', { value: '' }, 'On the Projects page'), folders.map(x => el('option', { value: x.id, selected: p.parent === x.id }, 'Inside ' + (x.title || 'Untitled'))));
+      el('option', { value: '' }, 'On the main Projects page'), folders.map(x => el('option', { value: x.id, selected: p.parent === x.id }, 'Inside ' + (x.title || 'Untitled'))));
     const lives = S.inside(p).length ? null : el('label', {}, 'Where it shows', pickHome, el('small', {}, 'Put it inside another project to group them, like everything from one lab.'));
     const link = input('Link', p.link, 'For example a paper, a PDF or a repository.');
     const text = input('Link text', p.linkText, 'What the link says, such as Read the paper.');
@@ -653,6 +649,8 @@
     const t = await api('/git/trees', 'POST', { base_tree: tree, tree: files });
     const c = await api('/git/commits', 'POST', { message: 'Update portfolio', tree: t.sha, parents: [head] });
     await api('/git/refs/heads/' + branch, 'PATCH', { sha: c.sha });
+    const f = S.folder();
+    if (f) history.replaceState(null, '', S.listOf(out.projects[C.projects.indexOf(f)]));
     const at = C.projects.findIndex(p => p.id === new URLSearchParams(location.search).get('p'));
     if (S.page === 'project' && at >= 0) history.replaceState(null, '', S.pageOf(out.projects[at]));   // new projects get a readable address
     C = out; baseStamp = out.updatedAt; dirty = false; past.length = 0; await save();
