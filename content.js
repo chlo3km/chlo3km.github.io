@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798665385555,
+  "updatedAt": 1798671306097,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -214,7 +214,7 @@ window.SITE_CONTENT = {
           "caption": "CAD DRESS - TURNED INTO DXF FILES FOR ALUMINUM LASER CUTTING",
           "src": "images/screenshot-2026-12-30-095806-io2uhiuwif.webp",
           "alt": "",
-          "w": 41.18,
+          "w": 26.91,
           "h": 928,
           "row": 2,
           "col": 0,
@@ -224,11 +224,11 @@ window.SITE_CONTENT = {
         },
         {
           "type": "embed",
-          "url": "https://drive.google.com/file/d/14ahYX1o2-8ztoMOLRVizNB1JrJA_tDXe/view?usp=sharing",
+          "url": "https://drive.google.com/file/d/1Ngzq-7jFlOoMtsdprsn9Ll5NtaTN5wH5/view?usp=sharing",
           "caption": "",
           "row": 2,
           "col": 1,
-          "w": 58.82,
+          "w": 73.09,
           "align": "left",
           "va": "top",
           "fit": false
@@ -427,7 +427,7 @@ window.SITE_CONTENT = {
       "title": "Motorized ball drop mechanism",
       "caption": "",
       "label": "",
-      "description": "",
+      "description": "PART I : MOTORIZING DROP MECHANISM",
       "images": [],
       "blocks": [
         {
@@ -446,7 +446,20 @@ window.SITE_CONTENT = {
           "col": 0,
           "w": 60,
           "align": "left",
-          "va": "top"
+          "va": "top",
+          "text_align": "left",
+          "size": "small"
+        },
+        {
+          "type": "embed",
+          "url": "https://drive.google.com/file/d/1eNBiaH189xtTgESS50O0zGP715Avvx5i/view?usp=sharing",
+          "caption": "Ball drop mechanism in action",
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top",
+          "fit": false
         }
       ],
       "link": "",
@@ -460,7 +473,14 @@ window.SITE_CONTENT = {
       "caption": "",
       "label": "",
       "description": "",
-      "images": [],
+      "images": [
+        {
+          "src": "images/screenshot-2026-12-30-132241-8j6syy60lf.webp",
+          "alt": "",
+          "w": 774,
+          "h": 766
+        }
+      ],
       "blocks": [
         {
           "type": "cover",
