@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798651681332,
+  "updatedAt": 1798652223582,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -53,7 +53,7 @@ window.SITE_CONTENT = {
     {
       "id": "mechanical-systems-and-design",
       "title": "Mechanical systems and design",
-      "caption": "Stand-in image. Add your own in edit mode.",
+      "caption": "ME 104 - mechanical systems and design course projects",
       "label": "",
       "description": "",
       "images": [
@@ -72,7 +72,7 @@ window.SITE_CONTENT = {
     {
       "id": "soft-intelligent-materials-lab",
       "title": "Soft intelligent materials lab",
-      "caption": "Stand-in image. Add your own in edit mode.",
+      "caption": "Click to find more details on the projects i completed in the soft intelligent materials lab",
       "label": "",
       "description": "",
       "images": [
@@ -91,7 +91,7 @@ window.SITE_CONTENT = {
     {
       "id": "research-poster-and-presentation",
       "title": "Shape memory polymer Research poster",
-      "caption": "Shape memory",
+      "caption": "Researching the mechanical behavior and response frequency of SMP as a result of localized heating and wave propagation",
       "label": "Summer 25 research presentation",
       "description": "",
       "images": [
@@ -136,7 +136,7 @@ window.SITE_CONTENT = {
     {
       "id": "vintage-mirror-manufacturing",
       "title": "vintage mirror - manufacturing",
-      "caption": "",
+      "caption": "ME 103 - Product realization course project",
       "label": "CAD rendering of mirror design",
       "description": "DFM - MANUFACTURING METHODS AND PROCESSES",
       "images": [
@@ -235,7 +235,7 @@ window.SITE_CONTENT = {
     {
       "id": "magic-8-ball-task-generator",
       "title": "magic 8 ball task generator",
-      "caption": "",
+      "caption": "8 ball generates tasks when shaken and connects to an app that tracks the number of tasks completed",
       "label": "",
       "description": "",
       "images": [
