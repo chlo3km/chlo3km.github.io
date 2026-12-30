@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798654365653,
+  "updatedAt": 1798654690389,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -90,8 +90,8 @@ window.SITE_CONTENT = {
     },
     {
       "id": "soft-intelligent-materials-lab",
-      "title": "Soft intelligent materials lab",
-      "caption": "Click to find more details on the projects i completed in the soft intelligent materials lab",
+      "title": "Soft Intelligent Materials lab",
+      "caption": "Click to find more details on the projects i worked on in the Soft Intelligent Materials lab",
       "label": "",
       "description": "",
       "images": [
@@ -124,12 +124,11 @@ window.SITE_CONTENT = {
           "align": "left",
           "va": "top"
         }
-      ],
-      "folder": true
+      ]
     },
     {
       "id": "research-poster-and-presentation",
-      "title": "Shape memory polymer Research poster",
+      "title": "Shape memory polymer research poster",
       "caption": "Researching the mechanical behavior and response frequency of SMP as a result of localized heating and wave propagation",
       "label": "Summer 25 research presentation",
       "description": "",
@@ -241,7 +240,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "vintage-mirror-manufacturing",
-      "title": "vintage mirror - manufacturing",
+      "title": "Vintage mirror - manufacturing",
       "caption": "ME 103 - Product realization course project",
       "label": "CAD rendering of mirror design",
       "description": "DFM - MANUFACTURING METHODS AND PROCESSES",
@@ -386,7 +385,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "magic-8-ball-task-generator",
-      "title": "magic 8 ball task generator",
+      "title": "Magic 8 ball task generator",
       "caption": "8 ball generates tasks when shaken and connects to an app that tracks the number of tasks completed",
       "label": "",
       "description": "",
@@ -424,8 +423,8 @@ window.SITE_CONTENT = {
     },
     {
       "parent": "soft-intelligent-materials-lab",
-      "id": "project-l5gqbfpkdk",
-      "title": "",
+      "id": "motorized-ball-drop-mechanism",
+      "title": "Motorized ball drop mechanism",
       "caption": "",
       "label": "",
       "description": "",
@@ -456,8 +455,8 @@ window.SITE_CONTENT = {
     },
     {
       "parent": "soft-intelligent-materials-lab",
-      "id": "project-z1se8kpkz4",
-      "title": "",
+      "id": "smp-laser-writing-experimental-setup",
+      "title": "SMP Laser writing experimental setup",
       "caption": "",
       "label": "",
       "description": "",
@@ -488,40 +487,8 @@ window.SITE_CONTENT = {
     },
     {
       "parent": "soft-intelligent-materials-lab",
-      "id": "project-y4wgdcple3",
-      "title": "",
-      "caption": "",
-      "label": "",
-      "description": "",
-      "images": [],
-      "blocks": [
-        {
-          "type": "cover",
-          "caption": "",
-          "fit": true,
-          "row": 0,
-          "col": 0,
-          "w": 100,
-          "align": "left",
-          "va": "top"
-        },
-        {
-          "type": "intro",
-          "row": 1,
-          "col": 0,
-          "w": 60,
-          "align": "left",
-          "va": "top"
-        }
-      ],
-      "link": "",
-      "linkText": "",
-      "onHome": false
-    },
-    {
-      "parent": "soft-intelligent-materials-lab",
-      "id": "project-pab44fpmo8",
-      "title": "",
+      "id": "comsol-simulation-validation-with-experimental-data",
+      "title": "comsol simulation validation with experimental data",
       "caption": "",
       "label": "",
       "description": "",
