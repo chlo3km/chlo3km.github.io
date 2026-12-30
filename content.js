@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798618415593,
+  "updatedAt": 1798619320664,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -82,12 +82,12 @@ window.SITE_CONTENT = {
     {
       "id": "research-poster-and-presentation",
       "title": "Research poster",
-      "caption": "Stand-in image. Add your own in edit mode.",
-      "label": "",
+      "caption": "Shape memory",
+      "label": "Summer 25 research presentation",
       "description": "",
       "images": [
         {
-          "src": "images/550f8847-8d3d-4131-b2de-2fd3db006466-62h0uyl7mh.webp",
+          "src": "images/1759196974097-1aful0bib7.webp",
           "alt": "",
           "w": 1302,
           "h": 1116
@@ -96,7 +96,14 @@ window.SITE_CONTENT = {
       "link": "",
       "linkText": "",
       "onHome": true,
-      "blocks": []
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "SUMMER 25 RESEARCH INTERNSHIP",
+          "text": "I spent the summer working with programmable shape memory polymers. I worked on the fabrication process from developing fabrication methods, adjusting chemical formulation of materials for desired material characteristics, to fabrication samples for testing. The later half of the summer was spent conducting experiments of localized heating of SMP samples. I also spent time processing and investigating the experimental data.",
+          "half": false
+        }
+      ]
     }
   ]
 };
