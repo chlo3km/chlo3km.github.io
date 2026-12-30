@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798620211454,
+  "updatedAt": 1798620306044,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -39,7 +39,12 @@ window.SITE_CONTENT = {
       }
     ]
   },
-  "links": [],
+  "links": [
+    {
+      "text": "contact me!",
+      "url": "chlo3km@stanford.edu"
+    }
+  ],
   "projects": [
     {
       "id": "mechanical-systems-and-design",
