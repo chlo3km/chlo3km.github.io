@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798652223582,
+  "updatedAt": 1798653268012,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -67,7 +67,26 @@ window.SITE_CONTENT = {
       "link": "",
       "linkText": "",
       "onHome": true,
-      "blocks": []
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ]
     },
     {
       "id": "soft-intelligent-materials-lab",
@@ -86,7 +105,27 @@ window.SITE_CONTENT = {
       "link": "",
       "linkText": "",
       "onHome": true,
-      "blocks": []
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "folder": true
     },
     {
       "id": "research-poster-and-presentation",
@@ -107,10 +146,32 @@ window.SITE_CONTENT = {
       "onHome": true,
       "blocks": [
         {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        },
+        {
           "type": "text",
           "heading": "SUMMER 25 RESEARCH INTERNSHIP",
           "text": "I spent the summer working with programmable shape memory polymers. I worked on the fabrication process from developing fabrication methods, adjusting chemical formulation of materials for desired material characteristics, to fabrication samples for testing. The later half of the summer was spent conducting experiments of localized heating of SMP samples. I also spent time processing and investigating the experimental data.",
-          "half": false
+          "row": 2,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
         }
       ]
     },
@@ -128,7 +189,26 @@ window.SITE_CONTENT = {
           "h": 1065
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
       "link": "",
       "linkText": "",
       "onHome": true
@@ -149,83 +229,129 @@ window.SITE_CONTENT = {
       ],
       "blocks": [
         {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        },
+        {
           "type": "pdf",
           "caption": "",
-          "half": false,
           "src": "files/reflections-qh1vxubq9j.pdf",
-          "name": "Reflections"
+          "name": "Reflections",
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "CASTING & MILLING PROCEDURES",
-          "half": true,
           "src": "images/screenshot-2026-12-30-090926-d633yy47d3.webp",
           "alt": "",
-          "w": 973,
-          "h": 1060
+          "w": 50,
+          "h": 1060,
+          "row": 3,
+          "col": 0,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "DETAILED MILLING & WOOD TURNING PROCEDURES",
-          "half": true,
           "src": "images/screenshot-2026-12-30-091109-cvgc916czi.webp",
           "alt": "",
-          "w": 874,
-          "h": 1093
+          "w": 50,
+          "h": 1093,
+          "row": 3,
+          "col": 1,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "TURNING MIRROR LEGS - PROCESS PHOTO",
-          "half": true,
           "src": "images/img-9034-s9gy8o7oo4.webp",
           "alt": "",
-          "w": 2200,
-          "h": 1650
+          "w": 50,
+          "h": 1650,
+          "row": 4,
+          "col": 0,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "CASTING MIRROR FRAME - PROCESS PHOTO",
-          "half": true,
           "src": "images/img-5880-nwuywaluid.webp",
           "alt": "",
-          "w": 1179,
-          "h": 994
+          "w": 50,
+          "h": 994,
+          "row": 4,
+          "col": 1,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "MILLING PROCESS - PHOTO",
-          "half": true,
           "src": "images/img-8530-h5bknajih0.webp",
           "alt": "",
-          "w": 1650,
-          "h": 2200
+          "w": 50,
+          "h": 2200,
+          "row": 5,
+          "col": 0,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "FINISHING PROCESS - PHOTO",
-          "half": true,
           "src": "images/img-9520-nfn0ffjr6r.webp",
           "alt": "",
-          "w": 1650,
-          "h": 2200
+          "w": 50,
+          "h": 2200,
+          "row": 5,
+          "col": 1,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "FIRST MIRROR SELFIE!!!",
-          "half": true,
           "src": "images/img-3163-jb1cvdohka.webp",
           "alt": "",
-          "w": 1467,
-          "h": 2200
+          "w": 50,
+          "h": 2200,
+          "row": 6,
+          "col": 0,
+          "align": "left",
+          "va": "top"
         },
         {
           "type": "photo",
           "caption": "FINAL PRODUCT",
-          "half": true,
           "src": "images/img-9566-ie45ozom46.webp",
           "alt": "",
-          "w": 1650,
-          "h": 2200
+          "w": 50,
+          "h": 2200,
+          "row": 6,
+          "col": 1,
+          "align": "left",
+          "va": "top"
         }
       ],
       "link": "",
@@ -246,10 +372,157 @@ window.SITE_CONTENT = {
           "h": 1062
         }
       ],
-      "blocks": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
       "link": "",
       "linkText": "",
       "onHome": true
+    },
+    {
+      "parent": "soft-intelligent-materials-lab",
+      "id": "project-l5gqbfpkdk",
+      "title": "",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "soft-intelligent-materials-lab",
+      "id": "project-z1se8kpkz4",
+      "title": "",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "soft-intelligent-materials-lab",
+      "id": "project-y4wgdcple3",
+      "title": "",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "soft-intelligent-materials-lab",
+      "id": "project-pab44fpmo8",
+      "title": "",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
     }
   ]
 };
