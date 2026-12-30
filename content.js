@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798619320664,
+  "updatedAt": 1798620211454,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -12,7 +12,7 @@ window.SITE_CONTENT = {
   },
   "home": {
     "heading": "Hello,\nI'm Chloe",
-    "bio": "I'm a Mechanical Engineering student at Stanford University! I'm interested in product design and robotics, especially when it comes to creating things that make people's everyday lives easier and more enjoyable. I love combining engineering with creativity and exploring how functionality and aesthetics can come together in a design. I enjoy working on hands-on projects, experimenting with new materials and technologies, and bringing my personal project ideas to life!",
+    "bio": "I'm a Mechanical Engineering student at Stanford University! I'm interested in product design and robotics, especially when it comes to creating things that make people's everyday lives easier and more enjoyable. I love combining engineering with creativity and exploring how functionality and aesthetics can come together in a design. I enjoy working on hands-on projects, experimenting with new materials and technologies, and bringing my personal project ideas to life!\n\n[would love to hear from you @ chlo3km@stanford.edu]",
     "portrait": "images/portrait.jpg",
     "portraitAlt": "Chloe Kim leaning against a sandstone column in a Stanford arcade, arms crossed",
     "portraitLabel": "Stanford University",
