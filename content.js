@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798655368849,
+  "updatedAt": 1798656028766,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -489,8 +489,8 @@ window.SITE_CONTENT = {
       "parent": "soft-intelligent-materials-lab",
       "id": "comsol-simulation-validation-with-experimental-data",
       "title": "comsol simulation validation with experimental data",
-      "caption": "",
-      "label": "",
+      "caption": "Translating thermodynamic principles into computational models of laser-induced heating",
+      "label": "COMSOL SIMULATOIN",
       "description": "",
       "images": [
         {
@@ -503,7 +503,7 @@ window.SITE_CONTENT = {
       "blocks": [
         {
           "type": "cover",
-          "caption": "",
+          "caption": "Time-dependent COMSOL simulation of localized laser heating using Gaussian heat flux distributions to explore spatial control of material stiffness.",
           "fit": true,
           "row": 0,
           "col": 0,
