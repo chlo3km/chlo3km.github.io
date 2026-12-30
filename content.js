@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798620445364,
+  "updatedAt": 1798647986681,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -58,10 +58,10 @@ window.SITE_CONTENT = {
       "description": "",
       "images": [
         {
-          "src": "images/screenshot-2026-12-30-000115-ezb0n8j8qd.webp",
+          "src": "images/untitled-1000-x-1000-px-1-6u1dz2a81i.webp",
           "alt": "",
-          "w": 760,
-          "h": 856
+          "w": 1000,
+          "h": 1000
         }
       ],
       "link": "",
@@ -77,10 +77,10 @@ window.SITE_CONTENT = {
       "description": "",
       "images": [
         {
-          "src": "images/stand-in-2.jpg",
-          "alt": "Rendered metal form with three curling arms",
-          "w": 1100,
-          "h": 1100
+          "src": "images/untitled-1000-x-1000-px-vt6esz2ux4.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 1000
         }
       ],
       "link": "",
@@ -90,7 +90,7 @@ window.SITE_CONTENT = {
     },
     {
       "id": "research-poster-and-presentation",
-      "title": "Research poster",
+      "title": "Shape memory polymer Research poster",
       "caption": "Shape memory",
       "label": "Summer 25 research presentation",
       "description": "",
@@ -113,6 +113,44 @@ window.SITE_CONTENT = {
           "half": false
         }
       ]
+    },
+    {
+      "id": "fashionx-metal-dress",
+      "title": "FashionX Metal dress",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [
+        {
+          "src": "images/screenshot-2026-12-30-082403-92uvzti0cx.webp",
+          "alt": "",
+          "w": 624,
+          "h": 1065
+        }
+      ],
+      "blocks": [],
+      "link": "",
+      "linkText": "",
+      "onHome": true
+    },
+    {
+      "id": "vintage-mirror-manufacturing",
+      "title": "vintage mirror - manufacturing",
+      "caption": "",
+      "label": "",
+      "description": "",
+      "images": [
+        {
+          "src": "images/untitled-1000-x-1000-px-2-e6x7axewlb.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 1000
+        }
+      ],
+      "blocks": [],
+      "link": "",
+      "linkText": "",
+      "onHome": true
     }
   ]
 };
