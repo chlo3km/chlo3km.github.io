@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 0,
+  "updatedAt": 1798618415593,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -25,9 +25,18 @@ window.SITE_CONTENT = {
     "image": "",
     "imageAlt": "",
     "facts": [
-      { "label": "Studying", "value": "Mechanical Engineering" },
-      { "label": "School", "value": "Stanford University" },
-      { "label": "Interests", "value": "Product design, robotics" }
+      {
+        "label": "Studying",
+        "value": "Mechanical Engineering"
+      },
+      {
+        "label": "School",
+        "value": "Stanford University"
+      },
+      {
+        "label": "Interests",
+        "value": "Product design, robotics"
+      }
     ]
   },
   "links": [],
@@ -38,11 +47,18 @@ window.SITE_CONTENT = {
       "caption": "Stand-in image. Add your own in edit mode.",
       "label": "",
       "description": "",
-      "images": [{ "src": "images/stand-in-1.jpg", "alt": "Rendered metal gear and crank arm", "w": 1100, "h": 1100 }],
-      "video": "",
+      "images": [
+        {
+          "src": "images/screenshot-2026-12-30-000115-ezb0n8j8qd.webp",
+          "alt": "",
+          "w": 760,
+          "h": 856
+        }
+      ],
       "link": "",
       "linkText": "",
-      "onHome": true
+      "onHome": true,
+      "blocks": []
     },
     {
       "id": "soft-intelligent-materials-lab",
@@ -50,23 +66,37 @@ window.SITE_CONTENT = {
       "caption": "Stand-in image. Add your own in edit mode.",
       "label": "",
       "description": "",
-      "images": [{ "src": "images/stand-in-2.jpg", "alt": "Rendered metal form with three curling arms", "w": 1100, "h": 1100 }],
-      "video": "",
+      "images": [
+        {
+          "src": "images/stand-in-2.jpg",
+          "alt": "Rendered metal form with three curling arms",
+          "w": 1100,
+          "h": 1100
+        }
+      ],
       "link": "",
       "linkText": "",
-      "onHome": true
+      "onHome": true,
+      "blocks": []
     },
     {
       "id": "research-poster-and-presentation",
-      "title": "Research poster and presentation",
+      "title": "Research poster",
       "caption": "Stand-in image. Add your own in edit mode.",
       "label": "",
       "description": "",
-      "images": [{ "src": "images/stand-in-3.jpg", "alt": "Rendered metal sheet held by a round pin", "w": 1100, "h": 1100 }],
-      "video": "",
+      "images": [
+        {
+          "src": "images/550f8847-8d3d-4131-b2de-2fd3db006466-62h0uyl7mh.webp",
+          "alt": "",
+          "w": 1302,
+          "h": 1116
+        }
+      ],
       "link": "",
       "linkText": "",
-      "onHome": true
+      "onHome": true,
+      "blocks": []
     }
   ]
 };
