@@ -143,6 +143,17 @@ button{font:inherit}
 .missing{padding:12vh var(--gutter)}
 .missing p{padding-top:10px}
 
+/* Project images are black and white until hovered */
+.window img,.project-list .big img{filter:grayscale(1) contrast(1.06)}
+.window img{transition:scale 1.1s var(--ease),filter .8s ease}
+.shot .big img,.block .media img{transition:transform 1.1s var(--ease),filter .8s ease}
+.tile>a:focus-visible .window img,.project-list a.big:focus-visible img{filter:none}
+@media (hover:hover){
+  .detail .big img,.photo .media img{filter:grayscale(1) contrast(1.06)}
+  .detail .big:hover img,.detail .big:focus-visible img,.photo .media:hover img,.photo .media:focus-visible img,
+  .tile:hover .window img,.project-list .project:hover .big img{filter:none}
+}
+
 /* About */
 .sheet{max-width:880px;margin:0 auto;padding:0 var(--gutter) clamp(80px,10vw,150px)}
 .statement{font-weight:700;font-size:clamp(26px,3.7vw,46px);line-height:1.12;letter-spacing:-.015em;white-space:pre-line;text-wrap:pretty}
