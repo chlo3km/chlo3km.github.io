@@ -154,6 +154,11 @@ button{font:inherit}
   .tile:hover .window img,.project-list .project:hover .big img{filter:none}
 }
 
+/* On a project's own page the main image is never cropped */
+.detail .shot{grid-template-columns:minmax(0,auto) auto;justify-content:start}
+.detail .big:has(img){aspect-ratio:auto!important;width:fit-content;max-width:100%}
+.detail .shot .big img{width:auto;height:auto;max-width:100%;max-height:86vh;max-height:86svh;object-fit:contain}
+
 /* About */
 .sheet{max-width:880px;margin:0 auto;padding:0 var(--gutter) clamp(80px,10vw,150px)}
 .statement{font-weight:700;font-size:clamp(26px,3.7vw,46px);line-height:1.12;letter-spacing:-.015em;white-space:pre-line;text-wrap:pretty}
