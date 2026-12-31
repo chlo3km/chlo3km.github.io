@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798734078646,
+  "updatedAt": 1798735566730,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -558,7 +558,30 @@ window.SITE_CONTENT = {
           "col": 0,
           "w": 100,
           "align": "left",
-          "va": "top"
+          "va": "top",
+          "fit": false
+        },
+        {
+          "type": "embed",
+          "url": "https://drive.google.com/file/d/1HihAO8499dPhALTep1IFgO6oNVpDnm5I/view?usp=sharing",
+          "caption": "Laser writing thermal imaging data - line shape",
+          "row": 3,
+          "col": 0,
+          "w": 50,
+          "align": "left",
+          "va": "top",
+          "fit": false
+        },
+        {
+          "type": "embed",
+          "url": "https://drive.google.com/file/d/1jTiKtgTVcERpRLR_gfN0R-kFSigDoIr6/view?usp=sharing",
+          "caption": "Laser writing thermal imaging data - circular shape",
+          "row": 3,
+          "col": 1,
+          "w": 50,
+          "align": "left",
+          "va": "top",
+          "fit": false
         }
       ],
       "link": "",
