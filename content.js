@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798671306097,
+  "updatedAt": 1798675548563,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -425,18 +425,25 @@ window.SITE_CONTENT = {
       "parent": "soft-intelligent-materials-lab",
       "id": "motorized-ball-drop-mechanism",
       "title": "Motorized ball drop mechanism",
-      "caption": "",
+      "caption": "Part of an ongoing ball drop project's experimental set up on shape memory polymers using localized heating to control ball landing locations",
       "label": "",
       "description": "PART I : MOTORIZING DROP MECHANISM",
-      "images": [],
+      "images": [
+        {
+          "src": "images/img-5884-ty00ksuh6j.webp",
+          "alt": "",
+          "w": 1039,
+          "h": 612
+        }
+      ],
       "blocks": [
         {
           "type": "cover",
-          "caption": "",
-          "fit": true,
+          "caption": "Motorized ball drop mechanism for repeatability with controlled velocity and spin",
+          "fit": false,
           "row": 0,
           "col": 0,
-          "w": 100,
+          "w": 72.22,
           "align": "left",
           "va": "top"
         },
@@ -457,6 +464,17 @@ window.SITE_CONTENT = {
           "row": 2,
           "col": 0,
           "w": 100,
+          "align": "left",
+          "va": "top",
+          "fit": false
+        },
+        {
+          "type": "text",
+          "heading": "In progress:",
+          "text": " - Building the SMP holder and aligning it with a dynamic laser to create different patterns of heating\n - Creating landing platform that allows ball movement tracking via video-based motion analysis\n - Assembling overall structure of experimental setup for stability and aesthetics\n - Incorporating clean design elements to prepare for research paper submission",
+          "row": 3,
+          "col": 0,
+          "w": 83.33,
           "align": "left",
           "va": "top",
           "fit": false
@@ -508,7 +526,7 @@ window.SITE_CONTENT = {
     {
       "parent": "soft-intelligent-materials-lab",
       "id": "comsol-simulation-validation-with-experimental-data",
-      "title": "comsol simulation validation with experimental data",
+      "title": "Comsol simulation validation with experimental data",
       "caption": "Translating thermodynamic principles into computational models of laser-induced heating",
       "label": "COMSOL SIMULATOIN",
       "description": "",
