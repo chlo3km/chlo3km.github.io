@@ -1,14 +1,15 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798675548563,
+  "updatedAt": 1798699244836,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
     "navHome": "Home",
     "navAbout": "About",
     "navProjects": "Projects",
-    "monoPortrait": true
+    "monoPortrait": true,
+    "navResume": "Resume"
   },
   "home": {
     "heading": "Hello,\nI'm Chloe",
@@ -215,7 +216,6 @@ window.SITE_CONTENT = {
           "src": "images/screenshot-2026-12-30-095806-io2uhiuwif.webp",
           "alt": "",
           "w": 26.91,
-          "h": 928,
           "row": 2,
           "col": 0,
           "align": "left",
@@ -288,7 +288,6 @@ window.SITE_CONTENT = {
           "src": "images/screenshot-2026-12-30-090926-d633yy47d3.webp",
           "alt": "",
           "w": 50,
-          "h": 1060,
           "row": 3,
           "col": 0,
           "align": "left",
@@ -300,7 +299,6 @@ window.SITE_CONTENT = {
           "src": "images/screenshot-2026-12-30-091109-cvgc916czi.webp",
           "alt": "",
           "w": 50,
-          "h": 1093,
           "row": 3,
           "col": 1,
           "align": "left",
@@ -312,7 +310,6 @@ window.SITE_CONTENT = {
           "src": "images/img-9034-s9gy8o7oo4.webp",
           "alt": "",
           "w": 50,
-          "h": 1650,
           "row": 4,
           "col": 0,
           "align": "left",
@@ -324,7 +321,6 @@ window.SITE_CONTENT = {
           "src": "images/img-5880-nwuywaluid.webp",
           "alt": "",
           "w": 50,
-          "h": 994,
           "row": 4,
           "col": 1,
           "align": "left",
@@ -336,7 +332,6 @@ window.SITE_CONTENT = {
           "src": "images/img-8530-h5bknajih0.webp",
           "alt": "",
           "w": 50,
-          "h": 2200,
           "row": 5,
           "col": 0,
           "align": "left",
@@ -348,7 +343,6 @@ window.SITE_CONTENT = {
           "src": "images/img-9520-nfn0ffjr6r.webp",
           "alt": "",
           "w": 50,
-          "h": 2200,
           "row": 5,
           "col": 1,
           "align": "left",
@@ -360,7 +354,6 @@ window.SITE_CONTENT = {
           "src": "images/img-3163-jb1cvdohka.webp",
           "alt": "",
           "w": 50,
-          "h": 2200,
           "row": 6,
           "col": 0,
           "align": "left",
@@ -372,7 +365,6 @@ window.SITE_CONTENT = {
           "src": "images/img-9566-ie45ozom46.webp",
           "alt": "",
           "w": 50,
-          "h": 2200,
           "row": 6,
           "col": 1,
           "align": "left",
@@ -574,5 +566,94 @@ window.SITE_CONTENT = {
       "linkText": "",
       "onHome": false
     }
-  ]
+  ],
+  "resume": {
+    "note": "",
+    "file": "files/chloe-kim-resume-8vo26n0q3g.pdf",
+    "name": "Chloe Kim Resume",
+    "sections": [
+      {
+        "title": "Education",
+        "entries": [
+          {
+            "title": "B.S. in Mechanical Engineering",
+            "place": "Stanford University",
+            "date": "Sep 2024 – Jun 2028",
+            "text": "Relevant Coursework: Linear Algebra, Programming Abstractions, Differential Equations, Solid Mechanics, Dynamics, Thermodynamics, Mechanics of Materials, Product Realization, Fluids Engineering, Heat Transfer, Additive Manufacturing, Mechanical Systems Design"
+          }
+        ]
+      },
+      {
+        "title": "Professional Experience",
+        "entries": [
+          {
+            "title": "Soft Intelligent Materials Lab | Palo Alto, CA",
+            "place": "Undergraduate Researcher",
+            "date": "Jan 2025 – Present",
+            "text": "Conduct and design experiments on SMP metamaterials; characterize material properties and analyze frequency response data with MATLAB/Origin (FFT, visualization) to refine and validate simulations.",
+            "full": "Conduct and design experiments on SMP metamaterials; characterize material properties and analyze frequency response data with MATLAB/Origin (FFT, visualization) to refine and validate simulations. Fabricate SMP metamaterials using photocuring and heat-curing processes; redesign molds with 3D printing and optimize fabrication methods, improving sample yield rate from ~25% to ~80%. Assist in creating and validating simulations using COMSOL for heating of SMP materials. Design and assemble experimental systems integrating mechanical and electronic components for material characterization and mechanical behavior investigation."
+          },
+          {
+            "title": "Stanford Student Robotics | Palo Alto, CA",
+            "place": "Stanford UAV Mechanical Vertiport Team",
+            "date": "Sept 2025 – June 2026",
+            "text": "Prototype, CAD, and perform mechanical analysis to develop and build drone vertiport systems enabling automated landing, payload transfer, and recharge operations for Stanford UAV food delivery drones."
+          },
+          {
+            "title": "Content Creator & Brand Ambassador",
+            "place": "@bits.by.chlo on Instagram & TikTok",
+            "date": "January 2026 – Present",
+            "text": "Partner with Microsoft on paid campaigns to showcase Surface laptop features and applications for mechanical engineering students. Build an online community for women in engineering by highlighting technical projects and extracurricular activities through engaging, step-by-step content.",
+            "full": "Partner with Microsoft on paid campaigns to showcase Surface laptop features and applications for mechanical engineering students. Build an online community for women in engineering by highlighting technical projects and extracurricular activities through engaging, step-by-step content. Conceptualize, film, edit, and publish content tailored to target audiences, combing technical knowledge and storytelling."
+          },
+          {
+            "title": "StreetCode Academy | Palo Alto, CA",
+            "place": "Next Level Code Mentor",
+            "date": "April 2025 – Sept 2025",
+            "text": "Teach Python (algorithms, data structures, AI concepts) while breaking down core concepts in ways accessible to younger students with varying levels of experience. Mentor 5+ students in building final projects presented at Demo Day, showcasing applied coding skills."
+          },
+          {
+            "title": "STEM Tutor",
+            "place": "Seattle, WA",
+            "date": "Aug 2022 – Sept 2024",
+            "text": "Tutored students (ages 8–16) across math, physics, CS, and biology, tailoring lessons to build problem-solving and critical thinking skills."
+          }
+        ]
+      },
+      {
+        "title": "Leadership Experience and Extracurriculars",
+        "entries": [
+          {
+            "title": "",
+            "place": "",
+            "date": "",
+            "text": "Stanford Undergraduates in Mechanical Engineering, Marketing Chair – Lead outreach for 200+ members. Stanford FashionX, Designer – Design wearable pieces combining fashion and mechanical systems. Dorm Government, Mayor – Managed budgeting, event planning, and community initiatives. Stanford Club Climbing Team, Athlete – Mentor peers and coach youth climbers in the local community."
+          }
+        ]
+      },
+      {
+        "title": "Skills & Interests",
+        "entries": [
+          {
+            "title": "Technical/Design Skills",
+            "place": "",
+            "date": "",
+            "text": "Human-Centered Design, Rapid Prototyping & Iterative Design, Figma (UI/UX), Procreate (Digital Illustration), Additive Manufacturing, Machining, COMSOL."
+          },
+          {
+            "title": "Programming/Modeling Software",
+            "place": "",
+            "date": "",
+            "text": "Python, Java, C++, MATLAB (Numerical computing, data analysis, image processing), CAD (SolidWorks, Fusion 360)."
+          },
+          {
+            "title": "Interests",
+            "place": "",
+            "date": "",
+            "text": "Product Design, Robotics, Wearable Technology, Graphic Design, Visual Art, Fashion Design"
+          }
+        ]
+      }
+    ]
+  }
 };
