@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798699509837,
+  "updatedAt": 1798734078646,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -54,8 +54,8 @@ window.SITE_CONTENT = {
     {
       "id": "mechanical-systems-and-design",
       "title": "Mechanical systems and design",
-      "caption": "ME 104 - mechanical systems and design course projects",
-      "label": "",
+      "caption": "ME 104 - Mechanical systems and design course projects",
+      "label": "ME 104 Project 3",
       "description": "",
       "images": [
         {
@@ -518,7 +518,7 @@ window.SITE_CONTENT = {
     {
       "parent": "soft-intelligent-materials-lab",
       "id": "comsol-simulation-validation-with-experimental-data",
-      "title": "Comsol simulation validation with experimental data",
+      "title": "Comsol simulation validation for experimental data",
       "caption": "Translating thermodynamic principles into computational models of laser-induced heating",
       "label": "COMSOL SIMULATOIN",
       "description": "",
@@ -552,14 +552,13 @@ window.SITE_CONTENT = {
         {
           "type": "pdf",
           "caption": "",
-          "src": "files/laser-writing-for-stiffness-distribution-se2lngxla2.pdf",
-          "name": "Laser Writing for Stiffness Distributions",
+          "src": "files/laser-writing-abntwbtdif.pdf",
+          "name": "Laser writing",
           "row": 2,
           "col": 0,
           "w": 100,
           "align": "left",
-          "va": "top",
-          "fit": false
+          "va": "top"
         }
       ],
       "link": "",
