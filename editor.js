@@ -8,7 +8,7 @@
   const clone = v => JSON.parse(JSON.stringify(v));
   const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
   const base = location.pathname.replace(/[^/]*$/, '');
-  const MULTILINE = /^(home\.(heading|bio)|about\.(statement|body)|projects\.\d+\.(description|blocks\.\d+\.(text|caption)))$/;
+  const MULTILINE = /^(home\.(heading|bio)|about\.(statement|body)|resume\.sections\.\d+\.entries\.\d+\.text|projects\.\d+\.(description|blocks\.\d+\.(text|caption)))$/;
 
   /* ---------- draft storage ---------- */
   let db = null;
@@ -129,12 +129,12 @@
     }
     if (out.length) change(() => use(out));
   }
-  function droppable(node, use) {
+  function droppable(node, use, raw) {
     node.addEventListener('dragover', e => { e.preventDefault(); node.classList.add('drop'); });
     node.addEventListener('dragleave', () => node.classList.remove('drop'));
     node.addEventListener('drop', e => {
       e.preventDefault(); e.stopPropagation(); node.classList.remove('drop');
-      takeFiles([...e.dataTransfer.files], use);
+      if (raw) { if (e.dataTransfer.files[0]) raw(e.dataTransfer.files[0]); } else takeFiles([...e.dataTransfer.files], use);
     });
   }
   // A picture dropped slightly off target should not replace the whole page
@@ -242,6 +242,7 @@
     if (S.folder()) $('.project-list').before(el('p', { class: 'ed-hint ed-center' }, S.inside(S.folder()).length
       ? 'This is the projects page inside this project. Each one here has its own detail page.'
       : 'This is a new projects page inside this project. Add your first one below. Until you do, visitors still see the single project.'));
+    if (S.page === 'resume') resumeControls();
     if ($('.facts')) {
       $$('[data-fact]').forEach(n => n.append(el('div', { class: 'ed-btns' },
         btn('Remove', () => change(() => C.about.facts.splice(+n.dataset.fact, 1)), '', { 'aria-label': 'Remove this row' }))));
@@ -280,6 +281,7 @@
   const newRow = (items, w) => ({ align: 'left', va: 'top', cols: [{ w, items }] });
   const where = (rows, b) => { for (const r of rows) for (const c of r.cols) if (c.items.includes(b)) return { r, c }; };
   const lift = (rows, b) => { const at = where(rows, b); at.c.items = at.c.items.filter(x => x !== b); return at; };
+  const photoOf = ({ src, alt, w, h }) => ({ src, alt, pw: w, ph: h });
   const COLS = 4;
 
   function detailControls(n, i) {
@@ -290,7 +292,7 @@
       const b = list[+node.dataset.block], { r, c } = where(rows, b);
       const next = (vals, now) => vals[(vals.indexOf(now) + 1) % vals.length];
       const cap = t => t[0].toUpperCase() + t.slice(1);
-      const setCover = ([im]) => { p.images[0] = im; }, setPhoto = ([im]) => Object.assign(b, im);
+      const setCover = ([im]) => { p.images[0] = im; }, setPhoto = ([im]) => Object.assign(b, photoOf(im));
       const isPic = b.type === 'cover' || b.type === 'photo', isText = b.type === 'text' || b.type === 'intro';
       const use = b.type === 'cover' ? setCover : setPhoto, has = b.type !== 'cover' || p.images.length;
       if (isPic) droppable($('.media', node), use);
@@ -328,7 +330,7 @@
     });
     const add = (items, w) => arrange(p, rs => { rs.push(newRow(items, w)); });
     const photos = ims => {
-      const bs = ims.map(im => ({ type: 'photo', caption: '', ...im })), rs = S.toRows(p.blocks);
+      const bs = ims.map(im => ({ type: 'photo', caption: '', ...photoOf(im) })), rs = S.toRows(p.blocks);
       while (bs.length) { const two = bs.splice(0, 2); rs.push({ align: 'left', va: 'top', cols: two.map(x => ({ w: two.length > 1 || ims.length > 1 ? 50 : 100, items: [x] })) }); }
       p.blocks = S.fromRows(rs);
     };
@@ -483,6 +485,53 @@
     $(`[data-path$=".title"]`, n).focus({ preventScroll: true });
   }
 
+  /* ---------- resume ---------- */
+  function resumeControls() {
+    const r = C.resume, blank = () => ({ title: '', place: '', date: '', text: '' });
+    const swap = (list, a, b) => change(() => { [list[a], list[b]] = [list[b], list[a]]; });
+    const up = btn(r.file ? 'Upload a new resume' : 'Upload resume PDF', async () => { const [f] = await pick(false, '.pdf,application/pdf,.doc,.docx,.pages'); if (f) takeResume(f); }, 'main');
+    $('.resume').prepend(el('p', { class: 'ed-hint' }, r.sections.length
+      ? 'Click any text to change it. The PDF is public once you publish, so check it for a phone number or home address first.'
+      : 'Upload your resume as a PDF and this page fills itself in with a short version. You can change anything after. The PDF is public once you publish, so check it for a phone number or home address first.'));
+    $('.resume-top').append(el('div', { class: 'ed-btns' }, up, r.file ? btn('Remove PDF', () => change(() => { r.file = ''; })) : null));
+    droppable($('.resume'), null, takeResume);
+    $$('[data-section]').forEach(n => {
+      const i = +n.dataset.section, sec = r.sections[i];
+      $$('[data-entry]', n).forEach(m => {
+        const k = +m.dataset.entry, e = sec.entries[k];
+        m.append(el('div', { class: 'ed-btns ed-row' },
+          e.full && e.text !== e.full ? btn('Show full text', () => change(() => { e.short = e.text; e.text = e.full; })) : null,
+          e.full && e.text === e.full ? btn('Shorten', () => change(() => { e.text = e.short || e.text.split(/(?<=[.!?]) /).slice(0, 2).join(' '); })) : null,
+          btn('Up', () => swap(sec.entries, k, k - 1), '', { disabled: k === 0, 'aria-label': 'Move up' }),
+          btn('Down', () => swap(sec.entries, k, k + 1), '', { disabled: k === sec.entries.length - 1, 'aria-label': 'Move down' }),
+          btn('Remove', () => { change(() => sec.entries.splice(k, 1)); toast('Removed.', 'Undo', undo); })));
+      });
+      $('.entries', n).append(el('div', { class: 'ed-btns ed-section' }, btn('Add entry', () => change(() => sec.entries.push(blank()))),
+        btn('Move section up', () => swap(r.sections, i, i - 1), '', { disabled: i === 0 }),
+        btn('Move section down', () => swap(r.sections, i, i + 1), '', { disabled: i === r.sections.length - 1 }),
+        btn('Remove section', () => { change(() => r.sections.splice(i, 1)); toast(`Removed ${sec.title || 'section'}.`, 'Undo', undo); })));
+    });
+    $('.resume').append(el('div', { class: 'ed-btns ed-row' }, btn('Add section', () => change(() => r.sections.push({ title: '', entries: [blank()] })))));
+  }
+  async function takeResume(file) {
+    if (/\.(docx?|pages|odt|rtf)$/i.test(file.name)) return toast('Save your resume as a PDF first, then upload the PDF.');
+    let got; try { got = await ingestPdf(file); } catch (e) { return toast(e.message); }
+    toast('Reading your resume.');
+    let sections = null;
+    try { sections = await (await import('./resume-reader.js?v=20261230h')).readResume(file); } catch (e) { console.warn(e); }
+    const finish = fill => {
+      change(() => { C.resume.file = got.src; C.resume.name = got.name; if (fill) C.resume.sections = sections; });
+      const n = sections ? sections.reduce((a, s) => a + s.entries.length, 0) : 0;
+      if (fill) { toast(`Filled in ${n} entries. Read through them, since some resume layouts can get mixed up.`, 'Undo', undo); scrollTo({ top: 0, behavior: 'smooth' }); }
+      else toast(sections && sections.length ? 'PDF updated. Your page text is unchanged.' : "The PDF is added, but its text couldn't be read. Use Add section to write the short version.");
+    };
+    if (!sections || !sections.length) return finish(false);
+    if (!C.resume.sections.length) return finish(true);
+    const d = dialog('Update the page too?', [
+      el('p', {}, 'You already have text on this page. Filling it in again replaces that text, including anything you edited.'),
+      el('div', { class: 'ed-foot' }, btn('Only change the PDF', () => { d.close(); finish(false); }), btn('Fill in again', () => { d.close(); finish(true); }, 'main'))]);
+  }
+
   /* ---------- dialogs ---------- */
   function buttons(d, ok, label = 'Done') {
     return el('div', { class: 'ed-foot' }, btn('Cancel', () => d().close()), btn(label, () => { if (ok() !== false) d().close(); }, 'main'));
@@ -529,7 +578,7 @@
   }
   function settings() {
     const s = C.site;
-    const f = { name: input('Your name', s.name), navHome: input('Home page name', s.navHome), navAbout: input('About page name', s.navAbout), navProjects: input('Projects page name', s.navProjects), description: input('Search description', s.description, 'One sentence for the browser and search engines.') };
+    const f = { name: input('Your name', s.name), navHome: input('Home page name', s.navHome), navAbout: input('About page name', s.navAbout), navProjects: input('Projects page name', s.navProjects), navResume: input('Resume page name', s.navResume), description: input('Search description', s.description, 'One sentence for the browser and search engines.') };
     const mono = check('Show my portrait in black and white until someone hovers over it', s.monoPortrait);
     const d = dialog('Site settings', [Object.values(f).map(x => x.node), mono.node,
       el('div', { class: 'ed-foot' },
@@ -552,6 +601,8 @@
     });
     out.projects.forEach(p => { if (p.parent) p.parent = renamed[p.parent]; });
     out.projects.forEach(p => { p.blocks = p.blocks.filter(b => b.type !== 'text' || b.heading || b.text); });
+    out.resume.sections.forEach(s => { s.entries = s.entries.filter(e => e.title || e.place || e.date || e.text); });
+    out.resume.sections = out.resume.sections.filter(s => s.title || s.entries.length);
     out.about.facts = out.about.facts.filter(f => f.label || f.value);
     out.updatedAt = Date.now();
     return out;

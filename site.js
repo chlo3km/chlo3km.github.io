@@ -71,7 +71,7 @@
     const rows = []; let r, c;
     blocks.forEach(b => {
       if (!r || b.row !== r.key) { r = { key: b.row, align: b.align || 'left', va: b.va || 'top', cols: [] }; rows.push(r); c = null; }
-      if (!c || b.col !== c.key) { c = { key: b.col, w: b.w || 100, items: [] }; r.cols.push(c); }
+      if (!c || b.col !== c.key) { c = { key: b.col, w: Math.min(100, b.w || 100), items: [] }; r.cols.push(c); }
       c.items.push(b);
     });
     return rows;
@@ -87,14 +87,21 @@
   }
   // Bring content saved by earlier versions up to date
   function normalize(c) {
+    if (!c.site.navResume) c.site.navResume = 'Resume';
+    if (!c.resume) c.resume = { note: '', file: '', name: '', sections: [] };
     const ids = new Set(c.projects.map(p => p.id));
     c.projects.forEach(p => { if (p.parent && (!ids.has(p.parent) || p.parent === p.id)) delete p.parent; delete p.folder; });
     c.projects.forEach(p => {
       if (!p.blocks) {
-        p.blocks = p.images.splice(1).map(im => ({ type: 'photo', caption: '', half: true, ...im }));
+        p.blocks = p.images.splice(1).map(({ w, h, ...im }) => ({ type: 'photo', caption: '', half: true, pw: w, ph: h, ...im }));
         if (p.video) p.blocks.push({ type: 'embed', url: p.video, caption: '' });
       }
       delete p.video;
+      p.blocks.forEach(b => {          // a photo's own size is pw and ph; w is its share of the row
+        if (b.type !== 'photo' || !('h' in b)) return;
+        if (b.row == null) { b.pw = b.w; b.ph = b.h; delete b.w; }
+        delete b.h;
+      });
       if (!p.blocks.some(b => b.type === 'cover')) {
         const one = (b, w) => ({ align: 'left', va: 'top', cols: [{ w, items: [b] }] });
         const rows = [one({ type: 'cover', caption: '', fit: true }, 100), one({ type: 'intro' }, 60)];
@@ -113,6 +120,7 @@
   const external = u => /^https?:/i.test(u) ? { target: '_blank', rel: 'noopener' } : {};
 
   /* ---------- pages ---------- */
+  const hasResume = () => !!(C.resume.file || C.resume.sections.length);   // stays out of the menu until there is one
   function header() {
     const s = C.site;
     const item = (key, href, text) => el('a', { href, 'aria-current': page === key ? 'page' : page === 'project' && key === 'projects' ? 'true' : null }, text);
@@ -121,7 +129,8 @@
       el('nav', { 'aria-label': 'Main' },
         item('home', 'index.html', s.navHome),
         item('about', 'about.html', s.navAbout),
-        item('projects', 'projects.html', s.navProjects)));
+        item('projects', 'projects.html', s.navProjects),
+        hasResume() || editing ? item('resume', 'resume.html', s.navResume) : null));
   }
   function footer() {
     const links = C.links.filter(l => l.text && safeUrl(l.url));
@@ -194,8 +203,9 @@
     const own = `projects.${i}.`, path = own + `blocks.${k}.`;
     const wrap = (tag, ...kids) => el(tag, { class: `block ${b.type}${fits(b) ? ' fit' : ''}${b.size ? ' size-' + b.size : ''} reveal`, 'data-block': k, style: b.text_align ? 'text-align:' + b.text_align : null }, kids);
     const cap = () => field('figcaption', '', path + 'caption', b.caption, 'Caption');
-    const shot = im => editing ? el('div', { class: 'media' }, pic(im, true))
-      : el('button', { class: 'media cover', type: 'button', 'aria-label': 'View full screen' + (im.alt ? ': ' + im.alt : ''), on: { click: () => zoom(im) } }, pic(im, k < 2));
+    const size = im => im.type === 'photo' ? { src: im.src, alt: im.alt, w: im.pw, h: im.ph } : im;
+    const shot = im => editing ? el('div', { class: 'media' }, pic(size(im), true))
+      : el('button', { class: 'media cover', type: 'button', 'aria-label': 'View full screen' + (im.alt ? ': ' + im.alt : ''), on: { click: () => zoom(im) } }, pic(size(im), k < 2));
     if (b.type === 'cover') {
       const im = p.images[0];
       if (!im && !editing) return null;
@@ -263,6 +273,29 @@
       f ? el('nav', { class: 'onward wide', 'aria-label': 'More projects' },
         el('a', { class: 'textlink', href: 'projects.html#' + f.id }, 'All projects'),
         more ? el('a', { class: 'textlink', href: pageOf(f) }, 'More about ' + f.title) : null) : null
+    ];
+  }
+
+  function resume() {
+    const r = C.resume;
+    return [
+      el('h1', { class: 'spread masthead page-top', 'data-spread': 'load', 'data-letters': true }, C.site.navResume),
+      el('div', { class: 'resume' },
+        el('div', { class: 'resume-top' },
+          field('p', 'resume-note', 'resume.note', r.note, 'A line about you (optional)'),
+          r.file ? el('a', { class: 'resume-get', href: resolve(r.file), download: (C.site.name + ' Resume').replace(/[^\w .-]/g, '') + '.pdf' }, 'Download PDF') : null),
+        !hasResume() && !editing ? el('p', {}, 'Coming soon.') : null,
+        r.sections.map((s, i) => el('section', { class: 'resume-section reveal', 'data-section': i },
+          field('h2', 'rise', `resume.sections.${i}.title`, s.title, 'Section'),
+          el('div', { class: 'entries rise' }, s.entries.map((e, k) => {
+            const path = `resume.sections.${i}.entries.${k}.`;
+            return el('article', { class: 'entry', 'data-entry': k },
+              e.title || e.date || editing ? el('div', { class: 'entry-top' },
+                field('h3', '', path + 'title', e.title, 'Title'),
+                field('p', 'entry-date', path + 'date', e.date, 'Dates')) : null,
+              field('p', 'entry-place', path + 'place', e.place, 'Organization, place'),
+              field('p', 'entry-text', path + 'text', e.text, 'Short description'));
+          })))))
     ];
   }
 
@@ -388,10 +421,10 @@
   /* ---------- draw ---------- */
   function render() {
     header();
-    $('#main').replaceChildren(...{ home, about, projects, project: detail }[page]().filter(Boolean));
+    $('#main').replaceChildren(...{ home, about, projects, project: detail, resume }[page]().filter(Boolean));
     footer();
     const here = page === 'project' && C.projects.find(p => p.id === param('p'));
-    const label = { about: C.site.navAbout, projects: folder() ? folder().title : C.site.navProjects, project: here ? here.title : C.site.navProjects }[page];
+    const label = { about: C.site.navAbout, resume: C.site.navResume, projects: folder() ? folder().title : C.site.navProjects, project: here ? here.title : C.site.navProjects }[page];
     document.title = label ? `${label} | ${C.site.name}` : C.site.name;
     $('meta[name=description]').content = C.site.description || '';
     animate();
@@ -416,7 +449,7 @@
     wantsEdit = wantsEdit || sessionStorage.getItem('portfolio-edit') === '1';
   } catch (e) { /* storage blocked */ }
   if (wantsEdit) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'editor.css?v=20261230g' }));
-    document.body.append(el('script', { src: 'editor.js?v=20261230g' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'editor.css?v=20261230h' }));
+    document.body.append(el('script', { src: 'editor.js?v=20261230h' }));
   } else render();
 })();

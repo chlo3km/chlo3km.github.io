@@ -100,3 +100,9 @@ body.ed{padding-bottom:84px}
 .ed .block.fit:has(.media img){width:fit-content;max-width:100%}
 .ed .list-caption{margin:0 var(--gutter) 30px;max-width:none;padding:0}
 .ed-center{text-align:center;padding-left:var(--gutter);padding-right:var(--gutter)}
+.ed .entry-place{padding:0;margin-top:12px}.ed .entry-text{padding:0;margin-top:14px;max-width:none}
+.ed .entry-date{min-width:5em}
+.ed .resume-top{align-items:flex-start}.ed .resume-note{min-width:14em}
+.ed .resume .ed-hint{padding-bottom:22px;max-width:46em}
+.ed-section{padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--fg) 35%,transparent);padding-top:14px}
+.ed .resume-section h2{align-self:start}
