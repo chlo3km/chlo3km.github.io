@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798829036256,
+  "updatedAt": 1798830362184,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -42,11 +42,11 @@ window.SITE_CONTENT = {
   },
   "links": [
     {
-      "text": "contact me!",
+      "text": "Contact me!",
       "url": "chlo3km@stanford.edu"
     },
     {
-      "text": "check out my linkedin!",
+      "text": "Check out my linkedin!",
       "url": "www.linkedin.com/in/ch1o3-kim"
     }
   ],
@@ -56,7 +56,7 @@ window.SITE_CONTENT = {
       "title": "Mechanical systems and design",
       "caption": "ME 104 - Mechanical systems and design course projects",
       "label": "ME 104 Project 3",
-      "description": "",
+      "description": "A collection of mechanical systems design projects exploring structural optimization, energy efficiency, and electromechanical actuation through analytical modeling, computational analysis, fabrication, and experimental testing.",
       "images": [
         {
           "src": "images/untitled-1000-x-1000-px-1-6u1dz2a81i.webp",
@@ -592,6 +592,167 @@ window.SITE_CONTENT = {
           "align": "left",
           "va": "top",
           "fit": false
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "mechanical-systems-and-design",
+      "id": "p1-lightweight-structural-design",
+      "title": "P1 - Lightweight structural design",
+      "caption": "Structural optimization for maximum strength-to-weight efficiency.",
+      "label": "\"THe tripod\"",
+      "description": "Design and optimization of a lightweight, 3D-printed structural component to withstand a 200 N compressive load under geometric and material constraints, utilizing analytical modeling, finite element analysis (FEA), and iterative prototyping.",
+      "images": [
+        {
+          "src": "images/untitled-1000-x-1000-px-5-cj2f6l2utl.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 1000
+        }
+      ],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top",
+          "size": ""
+        },
+        {
+          "type": "pdf",
+          "caption": "",
+          "src": "files/me-104-project-1-4-r7ce6k58su.pdf",
+          "name": "ME 104 Project 1 (4)",
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "photo",
+          "caption": "",
+          "src": "images/kim-chloe-test-data-z8197q0048.webp",
+          "alt": "",
+          "pw": 875,
+          "ph": 656,
+          "row": 3,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "mechanical-systems-and-design",
+      "id": "p2-spring-integrated-mechanical-system",
+      "title": "P2 - Spring-integrated mechanical system",
+      "caption": "Mechanical assembly designed for a prescribed force-displacement relationship and minimal energy loss.",
+      "label": "",
+      "description": "Design and fabrication of a mass-efficient mechanical assembly targeting a linear stiffness of 4,000 N/m while minimizing energy loss through material selection, mechanical analysis, and component integration.",
+      "images": [],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "photo",
+          "caption": "",
+          "src": "images/mars-bars-chloe-and-brooks-test-data-ys3nw2zsqf.webp",
+          "alt": "",
+          "pw": 875,
+          "ph": 656,
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        }
+      ],
+      "link": "",
+      "linkText": "",
+      "onHome": false
+    },
+    {
+      "parent": "mechanical-systems-and-design",
+      "id": "p3-motor-driven-linear-actuation-system",
+      "title": "P3 - Motor-driven linear actuation system",
+      "caption": "Rack-and-pinion actuation optimized for mechanical impulse and mass efficiency.",
+      "label": "",
+      "description": "Design and development of a motor-driven rack-and-pinion mechanism to maximize mechanical impulse while minimizing system mass, with an emphasis on transmission design, gear ratio optimization, and power transfer.",
+      "images": [
+        {
+          "src": "images/untitled-1000-x-1000-px-3-arg7n7ucor.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 1000
+        }
+      ],
+      "blocks": [
+        {
+          "type": "cover",
+          "caption": "",
+          "fit": true,
+          "row": 0,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "intro",
+          "row": 1,
+          "col": 0,
+          "w": 60,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "photo",
+          "caption": "",
+          "src": "images/torque-titans-nate-zach-and-chloe-test-d-8wzd4oz1gm.webp",
+          "alt": "",
+          "pw": 875,
+          "ph": 656,
+          "row": 2,
+          "col": 0,
+          "w": 100,
+          "align": "left",
+          "va": "top"
         }
       ],
       "link": "",
