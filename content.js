@@ -1,7 +1,7 @@
 // Everything on the site lives in this file. Edit mode writes it for you.
 window.SITE_CONTENT = {
   "version": 1,
-  "updatedAt": 1798735566730,
+  "updatedAt": 1798829036256,
   "site": {
     "name": "Chloe Kim",
     "description": "Chloe Kim, Mechanical Engineering student at Stanford University. Product design and robotics.",
@@ -379,7 +379,7 @@ window.SITE_CONTENT = {
       "id": "magic-8-ball-task-generator",
       "title": "Magic 8 ball task generator",
       "caption": "8 ball generates tasks when shaken and connects to an app that tracks the number of tasks completed",
-      "label": "",
+      "label": "Magic 8-ball",
       "description": "",
       "images": [
         {
@@ -392,7 +392,7 @@ window.SITE_CONTENT = {
       "blocks": [
         {
           "type": "cover",
-          "caption": "",
+          "caption": "Random task generator",
           "fit": true,
           "row": 0,
           "col": 0,
@@ -405,6 +405,16 @@ window.SITE_CONTENT = {
           "row": 1,
           "col": 0,
           "w": 60,
+          "align": "left",
+          "va": "top"
+        },
+        {
+          "type": "embed",
+          "url": "https://drive.google.com/file/d/1SuD8T8lk1Jm-qh23Am03TMJL2VRrT-8y/view?usp=sharing",
+          "caption": "",
+          "row": 2,
+          "col": 0,
+          "w": 100,
           "align": "left",
           "va": "top"
         }
